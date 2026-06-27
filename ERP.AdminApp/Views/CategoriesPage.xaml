@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ERP.AdminApp.Views.CategoriesPage"
+             Title="إدارة التصنيفات">
+
+    <ContentPage.Content>
+        <Grid RowDefinitions="Auto,Auto,*" Padding="15">
+
+            <Button Grid.Row="0"
+                    Text="+ إضافة تصنيف جديد"
+                    Clicked="OnAddClicked"
+                    Margin="0,0,0,10" />
+
+            <Label Grid.Row="1"
+                   x:Name="LoadingLabel"
+                   Text="جاري التحميل..."
+                   FontSize="16"
+                   HorizontalOptions="Center"
+                   IsVisible="False" />
+
+            <CollectionView Grid.Row="2"
+                            x:Name="CategoriesCollectionView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="0,5" Padding="12" CornerRadius="8" BorderColor="LightGray">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0"
+                                       Text="{Binding Name}"
+                                       FontSize="16"
+                                       VerticalOptions="Center" />
+                                <Button Grid.Column="1"
+                                        Text="حذف"
+                                        FontSize="12"
+                                        BackgroundColor="#F44336"
+                                        HeightRequest="36"
+                                        CommandParameter="{Binding .}"
+                                        Clicked="OnDeleteClicked" />
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>

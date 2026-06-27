@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ERP.AdminApp.Views.DashboardPage"
+             Title="لوحة التحكم">
+
+    <ContentPage.Content>
+        <ScrollView>
+            <VerticalStackLayout Padding="30" Spacing="15" VerticalOptions="Center">
+
+                <Label Text="لوحة التحكم"
+                       FontSize="24"
+                       HorizontalOptions="Center" />
+
+                <Label x:Name="WelcomeLabel"
+                       FontSize="16"
+                       TextColor="Gray"
+                       HorizontalOptions="Center" />
+
+                <BoxView HeightRequest="1" Color="LightGray" Margin="0,10" />
+
+                <Button Text="📦 المنتجات"
+                        Clicked="OnProductsClicked" />
+
+                <Button Text="🏬 المخازن"
+                        Clicked="OnInventoryClicked" />
+
+                <Button Text="🧾 الفواتير"
+                        Clicked="OnInvoicesClicked" />
+
+                <Button Text="👥 العملاء"
+                        Clicked="OnCustomersClicked" />
+
+                <Button Text="🧑‍💼 متابعة المناديب"
+                        Clicked="OnSalesRepsTrackingClicked" />
+
+                <BoxView HeightRequest="1" Color="LightGray" Margin="0,10" />
+
+                <Button Text="تسجيل الخروج"
+                        BackgroundColor="IndianRed"
+                        TextColor="White"
+                        Clicked="OnLogoutClicked" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

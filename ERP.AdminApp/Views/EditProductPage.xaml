@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ERP.AdminApp.Views.EditProductPage"
+             Title="تعديل منتج">
+
+    <ContentPage.Content>
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="12">
+
+                <Button Text="⬅ رجوع"
+                        Clicked="OnBackClicked"
+                        HorizontalOptions="Start"
+                        BackgroundColor="Transparent"
+                        TextColor="Black" />
+
+                <Label Text="كود الصنف (SKU)" FontSize="14" />
+                <Entry x:Name="SkuEntry" Placeholder="مثال: SKU-006" />
+
+                <Label Text="اسم المنتج" FontSize="14" />
+                <Entry x:Name="NameEntry" Placeholder="اسم المنتج" />
+
+                <Label Text="التصنيف" FontSize="14" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <Picker Grid.Column="0"
+                            x:Name="CategoryPicker"
+                            Title="اختر تصنيفاً"
+                            ItemDisplayBinding="{Binding Name}" />
+                    <Button Grid.Column="1"
+                            Text="+ جديد"
+                            Clicked="OnAddCategoryClicked"
+                            BackgroundColor="Gray"
+                            WidthRequest="80" />
+                </Grid>
+
+                <Label Text="الحد الآمن للمخزون" FontSize="14" />
+                <Entry x:Name="SafeStockEntry" Placeholder="0" Keyboard="Numeric" />
+
+                <Label Text="سعر البيع" FontSize="14" />
+                <Entry x:Name="BasePriceEntry" Placeholder="0.00" Keyboard="Numeric" />
+
+                <Label Text="سعر الشراء" FontSize="14" />
+                <Entry x:Name="PurchasePriceEntry" Placeholder="0.00" Keyboard="Numeric" />
+
+                <!-- حالة المنتج -->
+                <Grid ColumnDefinitions="*,Auto" Margin="0,5">
+                    <Label Grid.Column="0"
+                           Text="المنتج نشط؟"
+                           FontSize="14"
+                           VerticalOptions="Center" />
+                    <Switch Grid.Column="1"
+                            x:Name="IsActiveSwitch"
+                            IsToggled="True" />
+                </Grid>
+
+                <Label x:Name="ErrorLabel"
+                       TextColor="Red"
+                       IsVisible="False"
+                       HorizontalOptions="Center" />
+
+                <Button Text="حفظ التعديلات"
+                        Clicked="OnSaveClicked"
+                        Margin="0,15,0,0" />
+
+                <ActivityIndicator x:Name="LoadingIndicator"
+                                   IsVisible="False"
+                                   IsRunning="False" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>
