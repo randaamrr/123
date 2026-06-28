@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ERP.SalesRepApp.Views.ProductPickerPage"
+             Title="Select Product">
+
+    <ContentPage.Content>
+        <Grid RowDefinitions="Auto,Auto,*" Padding="15" RowSpacing="10">
+
+            <Button Grid.Row="0" Text="Close"
+                    Clicked="OnCloseClicked"
+                    BackgroundColor="Transparent"
+                    TextColor="#F44336"
+                    HorizontalOptions="End" />
+
+            <SearchBar Grid.Row="1"
+                       x:Name="ProductSearchBar"
+                       Placeholder="Search by name or SKU..."
+                       TextChanged="OnSearchTextChanged" />
+
+            <CollectionView Grid.Row="2" x:Name="ProductsCollectionView">
+                <CollectionView.EmptyView>
+                    <Label Text="No products found"
+                           FontSize="16" TextColor="Gray"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="0,3" Padding="10" CornerRadius="6" BorderColor="LightGray">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                    <Label Text="{Binding Name}"
+                                           FontSize="15" FontAttributes="Bold" />
+                                    <Label Text="{Binding SKU, StringFormat='SKU: {0}'}"
+                                           FontSize="12" TextColor="Gray" />
+                                    <HorizontalStackLayout Spacing="15">
+                                        <Label Text="{Binding BasePrice, StringFormat='Price: {0:N2}'}"
+                                               FontSize="13" TextColor="#2196F3" />
+                                        <Label Text="{Binding CurrentQty, StringFormat='Stock: {0:N0}'}"
+                                               FontSize="13" TextColor="#4CAF50" />
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                                <Button Grid.Column="1"
+                                        Text="Add"
+                                        BackgroundColor="#4CAF50"
+                                        TextColor="White"
+                                        HeightRequest="36"
+                                        FontSize="13"
+                                        VerticalOptions="Center"
+                                        CommandParameter="{Binding .}"
+                                        Clicked="OnAddProductClicked" />
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>

@@ -35,6 +35,27 @@ public class ProductService : IProductService
             .ToListAsync();
     }
 
+    public async Task<List<ProductDto>> GetActiveAsync()
+    {
+        return await _context.Products
+            .Include(p => p.Category)
+            .Where(p => p.IsActive && p.CurrentQty > 0)
+            .Select(p => new ProductDto
+            {
+                Id = p.Id,
+                SKU = p.SKU,
+                Name = p.Name,
+                CategoryId = p.CategoryId,
+                CategoryName = p.Category.Name,
+                CurrentQty = p.CurrentQty,
+                SafeStockQty = p.SafeStockQty,
+                BasePrice = p.BasePrice,
+                PurchasePrice = p.PurchasePrice,
+                IsActive = p.IsActive
+            })
+            .ToListAsync();
+    }
+
     public async Task<ProductDto?> GetByIdAsync(int id)
     {
         return await _context.Products

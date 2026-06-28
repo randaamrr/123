@@ -9,4 +9,5 @@ public interface IInvoiceService
     Task<InvoiceDto> CreateAsync(CreateInvoiceDto dto);
     Task<bool> UpdateStatusAsync(int id, string status);
     Task<List<InvoiceDto>> GetByCustomerAsync(int customerId);
+    Task<List<InvoiceDto>> GetByRepTodayAsync(int repId);
 }

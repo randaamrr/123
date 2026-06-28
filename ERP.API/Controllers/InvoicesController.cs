@@ -39,6 +39,13 @@ public class InvoicesController : ControllerBase
         return Ok(invoices);
     }
 
+    [HttpGet("rep/{repId}/today")]
+    public async Task<ActionResult<List<InvoiceDto>>> GetByRepToday(int repId)
+    {
+        var invoices = await _invoiceService.GetByRepTodayAsync(repId);
+        return Ok(invoices);
+    }
+
     [HttpPost]
     public async Task<ActionResult<InvoiceDto>> Create([FromBody] CreateInvoiceDto dto)
     {

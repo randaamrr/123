@@ -1,4 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
+using ERP.SalesRepApp.Services;
+using ERP.SalesRepApp.Views;
 
 namespace ERP.SalesRepApp;
 
@@ -18,6 +20,17 @@ public static class MauiProgram
 #if DEBUG
 		builder.Logging.AddDebug();
 #endif
+
+		// ─── Services ────────────────────────────────────────────────
+		builder.Services.AddSingleton<AuthService>();
+		builder.Services.AddSingleton<CustomerService>();
+		builder.Services.AddSingleton<ProductService>();
+		builder.Services.AddSingleton<InvoiceService>();
+
+		// ─── Views ───────────────────────────────────────────────────
+		builder.Services.AddTransient<LoginPage>();
+		builder.Services.AddTransient<CustomersPage>();
+		builder.Services.AddTransient<POSPage>();
 
 		return builder.Build();
 	}

@@ -68,6 +68,16 @@ public class InvoiceService : IInvoiceService
         _context.Invoices.Add(invoice);
         await _context.SaveChangesAsync();
 
+        foreach (var item in invoice.Items)
+        {
+            var product = await _context.Products.FindAsync(item.ProductId);
+            if (product != null)
+            {
+                product.CurrentQty -= item.Quantity;
+            }
+        }
+        await _context.SaveChangesAsync();
+
         await _context.Entry(invoice).Reference(i => i.Customer).LoadAsync();
         await _context.Entry(invoice).Reference(i => i.SalesRep).LoadAsync();
         await _context.Entry(invoice).Collection(i => i.Items).LoadAsync();
@@ -114,6 +124,19 @@ public class InvoiceService : IInvoiceService
             .Include(i => i.SalesRep)
             .Include(i => i.Items).ThenInclude(it => it.Product)
             .Where(i => i.CustomerId == customerId)
+            .OrderByDescending(i => i.CreatedAt)
+            .Select(i => MapToDto(i))
+            .ToListAsync();
+    }
+
+    public async Task<List<InvoiceDto>> GetByRepTodayAsync(int repId)
+    {
+        var today = DateTime.UtcNow.Date;
+        return await _context.Invoices
+            .Include(i => i.Customer)
+            .Include(i => i.SalesRep)
+            .Include(i => i.Items).ThenInclude(it => it.Product)
+            .Where(i => i.SalesRepId == repId && i.InvoiceDate.Date == today)
             .OrderByDescending(i => i.CreatedAt)
             .Select(i => MapToDto(i))
             .ToListAsync();

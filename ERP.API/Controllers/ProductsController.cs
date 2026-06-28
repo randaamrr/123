@@ -24,6 +24,13 @@ public class ProductsController : ControllerBase
         return Ok(products);
     }
 
+    [HttpGet("active")]
+    public async Task<ActionResult<List<ProductDto>>> GetActive()
+    {
+        var products = await _productService.GetActiveAsync();
+        return Ok(products);
+    }
+
     [HttpGet("{id}")]
     public async Task<ActionResult<ProductDto>> GetById(int id)
     {
