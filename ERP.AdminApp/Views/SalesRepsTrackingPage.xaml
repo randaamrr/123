@@ -13,14 +13,14 @@
                     HorizontalOptions="Start"
                     BackgroundColor="Transparent"
                     TextColor="Black"
-                    Margin="0,0,0,10" />
+                    Margin="0,0,0,10"/>
 
             <Label Grid.Row="1"
                    x:Name="LoadingLabel"
                    Text="جاري التحميل..."
                    FontSize="16"
                    HorizontalOptions="Center"
-                   IsVisible="False" />
+                   IsVisible="False"/>
 
             <RefreshView Grid.Row="2"
                          x:Name="RefreshView"
@@ -34,47 +34,32 @@
                                     <!-- الاسم + الحالة -->
                                     <Grid ColumnDefinitions="*,Auto">
                                         <Label Grid.Column="0"
-                                               Text="{Binding Name}"
-                                               FontSize="16" FontAttributes="Bold" />
+                                               Text="{Binding RepName}"
+                                               FontSize="16" FontAttributes="Bold"/>
                                         <Label Grid.Column="1"
-                                               Text="{Binding OnlineStatus}"
-                                               FontSize="13"
-                                               HorizontalOptions="End" />
+                                               Text="{Binding LastSeenText}"
+                                               FontSize="13" HorizontalOptions="End"/>
                                     </Grid>
 
-                                    <!-- الهاتف -->
-                                    <Label Text="{Binding Phone, StringFormat='📞 {0}'}"
-                                           FontSize="12" TextColor="Gray" />
+                                    <!-- الإحداثيات -->
+                                    <Label FontSize="12" TextColor="Gray">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="📍 "/>
+                                                <Span Text="{Binding Latitude, StringFormat='{0:F5}'}"/>
+                                                <Span Text=", "/>
+                                                <Span Text="{Binding Longitude, StringFormat='{0:F5}'}"/>
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
 
-                                    <!-- آخر موقع -->
-                                    <Label Text="{Binding LastLocation, StringFormat='📍 {0}'}"
-                                           FontSize="13" />
-
-                                    <!-- آخر ظهور -->
-                                    <Label Text="{Binding LastSeenText, StringFormat='🕐 آخر ظهور: {0}'}"
-                                           FontSize="11" TextColor="Gray" />
-
-                                    <BoxView HeightRequest="1" Color="LightGray" Margin="0,4" />
-
-                                    <!-- الأداء -->
-                                    <Grid ColumnDefinitions="*,*">
-                                        <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center">
-                                            <Label Text="مبيعات اليوم"
-                                                   FontSize="11" TextColor="Gray"
-                                                   HorizontalOptions="Center" />
-                                            <Label Text="{Binding TodaySales, StringFormat='{0:0.00} ج.م'}"
-                                                   FontSize="14" FontAttributes="Bold" TextColor="DarkGreen"
-                                                   HorizontalOptions="Center" />
-                                        </VerticalStackLayout>
-                                        <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
-                                            <Label Text="عدد الفواتير"
-                                                   FontSize="11" TextColor="Gray"
-                                                   HorizontalOptions="Center" />
-                                            <Label Text="{Binding InvoiceCount}"
-                                                   FontSize="14" FontAttributes="Bold"
-                                                   HorizontalOptions="Center" />
-                                        </VerticalStackLayout>
-                                    </Grid>
+                                    <!-- زرار الخريطة -->
+                                    <Button Text="🗺️ فتح على الخريطة"
+                                            BackgroundColor="#4CAF50"
+                                            FontSize="13"
+                                            HeightRequest="38"
+                                            CommandParameter="{Binding .}"
+                                            Clicked="OnOpenMapClicked"/>
 
                                 </VerticalStackLayout>
                             </Frame>

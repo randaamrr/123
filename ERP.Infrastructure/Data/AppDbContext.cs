@@ -14,6 +14,7 @@ public class AppDbContext : DbContext
     public DbSet<Invoice> Invoices => Set<Invoice>();
     public DbSet<InvoiceItem> InvoiceItems => Set<InvoiceItem>();
     public DbSet<InventoryTransaction> InventoryTransactions => Set<InventoryTransaction>();
+    public DbSet<RepLocationLog> RepLocationLogs => Set<RepLocationLog>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

@@ -12,4 +12,6 @@ public class Customer
     public bool IsActive { get; set; } = true;
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public ICollection<Invoice> Invoices { get; set; } = new List<Invoice>();
+    public double? Latitude  { get; set; }
+    public double? Longitude { get; set; }
 }

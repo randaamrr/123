@@ -1,19 +1,65 @@
+using System.Net.Http.Json;
 using ERP.AdminApp.Models;
 
 namespace ERP.AdminApp.Services;
 
 public class SalesRepService
 {
-    private const bool UseMockData = true;
-
-    private static readonly List<SalesRep> _mockReps = new()
+    public async Task<List<SalesRep>> GetAllRepsAsync()
     {
-        new SalesRep { Id=1, Name="أحمد سالم",  Phone="01001111111", LastLocation="القاهرة - مدينة نصر",    LastSeen=DateTime.Now.AddMinutes(-10), TodaySales=4250,  InvoiceCount=5 },
-        new SalesRep { Id=2, Name="محمود علي",   Phone="01002222222", LastLocation="الإسكندرية - سيدي بشر", LastSeen=DateTime.Now.AddMinutes(-45), TodaySales=2100,  InvoiceCount=3 },
-        new SalesRep { Id=3, Name="سارة محمد",   Phone="01003333333", LastLocation="الجيزة - المهندسين",    LastSeen=DateTime.Now.AddHours(-2),    TodaySales=6800,  InvoiceCount=8 },
-        new SalesRep { Id=4, Name="علي حسن",     Phone="01004444444", LastLocation="القاهرة - عين شمس",     LastSeen=DateTime.Now.AddHours(-5),    TodaySales=0,     InvoiceCount=0 },
-    };
+        try
+        {
+            var client = ApiConfig.CreateClient();
+            var result = await client.GetFromJsonAsync<List<SalesRepApi>>("api/salesreps");
+            return (result ?? new()).Select(r => new SalesRep
+            {
+                Id           = r.Id,
+                Name         = r.FullName,
+                Phone        = r.Username,
+                LastLocation = "غير محدد",
+                LastSeen     = null,
+                TodaySales   = r.TodaySales,
+                InvoiceCount = r.InvoiceCount
+            }).ToList();
+        }
+        catch { return new List<SalesRep>(); }
+    }
 
-    public Task<List<SalesRep>> GetAllRepsAsync() =>
-        Task.FromResult(UseMockData ? _mockReps.ToList() : new List<SalesRep>());
+    public async Task<bool> AddRepAsync(string fullName, string username, string password)
+    {
+        try
+        {
+            var client = ApiConfig.CreateClient();
+            var response = await client.PostAsJsonAsync("api/salesreps", new
+            {
+                FullName = fullName,
+                Username = username,
+                Password = password,
+                Role = "SalesRep"
+            });
+            return response.IsSuccessStatusCode;
+        }
+        catch { return false; }
+    }
+
+    public async Task<bool> ToggleActiveAsync(int id)
+    {
+        try
+        {
+            var client = ApiConfig.CreateClient();
+            var response = await client.PatchAsync($"api/salesreps/{id}/toggle", null);
+            return response.IsSuccessStatusCode;
+        }
+        catch { return false; }
+    }
+
+    private class SalesRepApi
+    {
+        public int     Id           { get; set; }
+        public string  Username     { get; set; } = string.Empty;
+        public string  FullName     { get; set; } = string.Empty;
+        public bool    IsActive     { get; set; }
+        public decimal TodaySales   { get; set; }
+        public int     InvoiceCount { get; set; }
+    }
 }

@@ -46,6 +46,13 @@ public class InvoicesController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = invoice.Id }, invoice);
     }
 
+
+    [HttpGet("rep/{repId}/today")]
+    public async Task<ActionResult<List<InvoiceDto>>> GetTodayByRep(int repId)
+    {
+        var invoices = await _invoiceService.GetByRepTodayAsync(repId);
+        return Ok(invoices);
+    }
     [HttpPatch("{id}/status")]
     public async Task<IActionResult> UpdateStatus(int id, [FromBody] string status)
     {

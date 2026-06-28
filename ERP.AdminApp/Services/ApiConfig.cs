@@ -2,7 +2,8 @@ namespace ERP.AdminApp.Services;
 
 public static class ApiConfig
 {
-    public static string BaseUrl => "https://localhost:7000";
+    // غيّر الـ IP ده لو شغّلت API على جهاز تاني
+    public static string BaseUrl => "http://localhost:5000";
 
     public static HttpClient CreateClient()
     {
@@ -10,7 +11,7 @@ public static class ApiConfig
         {
             ServerCertificateCustomValidationCallback = (m, c, ch, e) => true
         })
-        { BaseAddress = new Uri(BaseUrl) };
+        { BaseAddress = new Uri(BaseUrl + "/") };
 
         var token = Preferences.Get("AuthToken", "");
         if (!string.IsNullOrEmpty(token))

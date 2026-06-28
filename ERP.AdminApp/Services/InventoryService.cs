@@ -54,7 +54,7 @@ public class InventoryService
             var response = await client.PostAsJsonAsync("api/inventory", new
             {
                 ProductId       = productId,
-                TransactionType = type == "وارد" ? "In" : "Out",
+                TransactionType = type == "وارد" ? "StockIn" : "StockOut",
                 Quantity        = qty,
                 Notes           = note
             });

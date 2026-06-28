@@ -4,11 +4,17 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:ERP.SalesRepApp"
+    xmlns:views="clr-namespace:ERP.SalesRepApp.Views"
     Title="ERP.SalesRepApp">
 
     <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+        Title="Login"
+        ContentTemplate="{DataTemplate views:LoginPage}"
+        Route="LoginPage" />
+
+    <ShellContent
+        Title="Customers"
+        ContentTemplate="{DataTemplate views:CustomersPage}"
+        Route="CustomersPage" />
 
 </Shell>

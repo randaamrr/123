@@ -1,24 +1,16 @@
 using System.Net.Http.Json;
-using ERP.AdminApp.Data;
 using ERP.AdminApp.Models;
-using Microsoft.EntityFrameworkCore;
 
 namespace ERP.AdminApp.Services;
 
 public class AuthService
 {
-    private readonly LocalDbContext _context;
     private readonly HttpClient _httpClient;
 
-    // true = دخول بـ SQLite المحلية / false = دخول بالـ API الحقيقي
-    private const bool UseLocalDb = false;
-
-    public AuthService(LocalDbContext context)
+    public AuthService()
     {
-        _context = context;
         _httpClient = new HttpClient(new HttpClientHandler
         {
-            // عشان يقبل الـ SSL في Development
             ServerCertificateCustomValidationCallback = (m, c, ch, e) => true
         })
         {
@@ -28,32 +20,6 @@ public class AuthService
 
     public async Task<AuthResponse> LoginAsync(string username, string password)
     {
-        // ─── وضع SQLite المحلية ───────────────────────────────────────
-        if (UseLocalDb)
-        {
-            try
-            {
-                var user = await _context.Users
-                    .FirstOrDefaultAsync(u => u.Username == username && u.IsActive);
-
-                if (user == null || !BCrypt.Net.BCrypt.Verify(password, user.PasswordHash))
-                    return new AuthResponse { Success = false, Message = "اسم المستخدم أو كلمة المرور غير صحيحة" };
-
-                return new AuthResponse
-                {
-                    Success = true,
-                    Token   = user.Id.ToString(),
-                    Message = "تم تسجيل الدخول بنجاح",
-                    Role    = user.Role
-                };
-            }
-            catch (Exception ex)
-            {
-                return new AuthResponse { Success = false, Message = $"خطأ: {ex.Message}" };
-            }
-        }
-
-        // ─── وضع API الحقيقي ─────────────────────────────────────────
         try
         {
             var response = await _httpClient.PostAsJsonAsync("api/auth/login", new
@@ -63,9 +29,13 @@ public class AuthService
             });
 
             if (!response.IsSuccessStatusCode)
-                return new AuthResponse { Success = false, Message = "خطأ في الاتصال بالسيرفر" };
+                return new AuthResponse { Success = false, Message = "اسم المستخدم أو كلمة المرور غير صحيحة" };
 
             var result = await response.Content.ReadFromJsonAsync<AuthResponse>();
+
+            if (result?.Success == true && !string.IsNullOrEmpty(result.Token))
+                Preferences.Set("AuthToken", result.Token);
+
             return result ?? new AuthResponse { Success = false, Message = "خطأ في قراءة الرد" };
         }
         catch (Exception ex)

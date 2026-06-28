@@ -146,4 +146,19 @@ public class InvoiceService : IInvoiceService
             }).ToList()
         };
     }
+
+    public async Task<List<InvoiceDto>> GetByRepTodayAsync(int repId)
+    {
+        var today = DateTime.UtcNow.Date;
+        var invoices = await _context.Invoices
+            .Include(i => i.Customer)
+            .Include(i => i.SalesRep)
+            .Include(i => i.Items).ThenInclude(it => it.Product)
+            .Where(i => i.SalesRepId == repId && i.InvoiceDate.Date == today)
+            .OrderByDescending(i => i.InvoiceDate)
+            .ToListAsync();
+
+        return invoices.Select(MapToDto).ToList();
+    }
+
 }
