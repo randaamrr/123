@@ -4,8 +4,11 @@ public class InvoiceDto
 {
     public int Id { get; set; }
     public string InvoiceNumber { get; set; } = string.Empty;
-    public int CustomerId { get; set; }
+    public string InvoiceType { get; set; } = string.Empty;
+    public int? CustomerId { get; set; }
     public string CustomerName { get; set; } = string.Empty;
+    public int? SupplierId { get; set; }
+    public string SupplierName { get; set; } = string.Empty;
     public int SalesRepId { get; set; }
     public string SalesRepName { get; set; } = string.Empty;
     public DateTime InvoiceDate { get; set; }

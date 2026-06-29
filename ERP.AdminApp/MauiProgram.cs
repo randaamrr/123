@@ -26,6 +26,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<InventoryService>();
         builder.Services.AddSingleton<InvoiceService>();
         builder.Services.AddSingleton<CustomerService>();
+        builder.Services.AddSingleton<SupplierService>();
         builder.Services.AddSingleton<SalesRepService>();
         builder.Services.AddSingleton<LocationService>();
         builder.Services.AddTransient<AuthService>();
@@ -39,6 +40,7 @@ public static class MauiProgram
         builder.Services.AddTransient<InventoryPage>();
         builder.Services.AddTransient<InvoicesPage>();
         builder.Services.AddTransient<CustomersPage>();
+        builder.Services.AddTransient<SuppliersPage>();
         builder.Services.AddTransient<SalesRepsTrackingPage>();
         builder.Services.AddTransient<AddSalesRepPage>();
 

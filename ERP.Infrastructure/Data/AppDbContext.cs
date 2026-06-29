@@ -15,6 +15,7 @@ public class AppDbContext : DbContext
     public DbSet<InvoiceItem> InvoiceItems => Set<InvoiceItem>();
     public DbSet<InventoryTransaction> InventoryTransactions => Set<InventoryTransaction>();
     public DbSet<RepLocationLog> RepLocationLogs => Set<RepLocationLog>();
+    public DbSet<Supplier> Suppliers => Set<Supplier>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -79,6 +80,18 @@ public class AppDbContext : DbContext
             e.Property(t => t.Quantity).HasColumnType("decimal(18,2)");
             e.Property(t => t.Notes).HasMaxLength(500);
             e.HasOne(t => t.Product).WithMany().HasForeignKey(t => t.ProductId);
+        });
+
+        modelBuilder.Entity<Supplier>(e =>
+        {
+            e.HasIndex(s => s.Code).IsUnique();
+            e.Property(s => s.Code).HasMaxLength(50);
+            e.Property(s => s.Name).HasMaxLength(200);
+            e.Property(s => s.Phone).HasMaxLength(20);
+            e.Property(s => s.Email).HasMaxLength(200);
+            e.Property(s => s.Address).HasMaxLength(500);
+            e.Property(s => s.ContactPerson).HasMaxLength(200);
+            e.Property(s => s.Balance).HasColumnType("decimal(18,2)");
         });
     }
 }

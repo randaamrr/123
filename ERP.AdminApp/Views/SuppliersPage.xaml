@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ERP.AdminApp.Views.SuppliersPage"
+             Title="الموردين">
+
+    <ContentPage.Content>
+        <Grid RowDefinitions="Auto,Auto,*" Padding="15">
+
+            <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Margin="0,0,0,10">
+                <Button Grid.Column="0"
+                        Text="⬅ رجوع"
+                        Clicked="OnBackClicked"
+                        BackgroundColor="Transparent"
+                        TextColor="Black" />
+                <Button Grid.Column="1"
+                        Text="+ إضافة مورد"
+                        Clicked="OnAddSupplierClicked"
+                        HorizontalOptions="End" />
+            </Grid>
+
+            <Label Grid.Row="1"
+                   x:Name="LoadingLabel"
+                   Text="جاري التحميل..."
+                   FontSize="16"
+                   HorizontalOptions="Center"
+                   IsVisible="False" />
+
+            <RefreshView Grid.Row="2"
+                         x:Name="RefreshView"
+                         Refreshing="OnRefreshing">
+                <CollectionView x:Name="SuppliersCollectionView">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="0,5" Padding="12" CornerRadius="8" BorderColor="LightGray">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="3">
+                                        <Label Text="{Binding Name}"
+                                               FontSize="16" FontAttributes="Bold" />
+                                        <Label Text="{Binding Code, StringFormat='🏷 {0}'}"
+                                               FontSize="12" TextColor="Gray" />
+                                        <Label Text="{Binding Phone, StringFormat='📞 {0}'}"
+                                               FontSize="12" TextColor="Gray" />
+                                        <Label Text="{Binding Email, StringFormat='📧 {0}'}"
+                                               FontSize="12" TextColor="Gray" />
+                                        <Label Text="{Binding Address, StringFormat='📍 {0}'}"
+                                               FontSize="12" TextColor="Gray" />
+                                        <Label Text="{Binding ContactPerson, StringFormat='👤 {0}'}"
+                                               FontSize="12" TextColor="Gray" />
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Grid.Column="1" Spacing="4" HorizontalOptions="End">
+                                        <Label Text="{Binding Balance, StringFormat='رصيد: {0:0.00}'}"
+                                               FontSize="13" FontAttributes="Bold" />
+                                        <Button Text="تعديل"
+                                                FontSize="11" HeightRequest="32"
+                                                BackgroundColor="#2196F3"
+                                                CommandParameter="{Binding .}"
+                                                Clicked="OnEditClicked" />
+                                        <Button Text="حذف"
+                                                FontSize="11" HeightRequest="32"
+                                                BackgroundColor="#F44336"
+                                                CommandParameter="{Binding .}"
+                                                Clicked="OnDeleteClicked" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </RefreshView>
+
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>

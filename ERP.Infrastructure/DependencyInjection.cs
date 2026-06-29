@@ -23,6 +23,7 @@ public static class DependencyInjection
         services.AddScoped<ICustomerService, CustomerService>();
         services.AddScoped<IInvoiceService, InvoiceService>();
         services.AddScoped<IInventoryService, InventoryService>();
+        services.AddScoped<ISupplierService, SupplierService>();
 
         services.AddAuthentication(options =>
         {

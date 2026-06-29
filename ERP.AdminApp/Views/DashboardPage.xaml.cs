@@ -30,6 +30,11 @@ public partial class DashboardPage : ContentPage
         await Shell.Current.GoToAsync(nameof(CustomersPage));
     }
 
+    private async void OnSuppliersClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(SuppliersPage));
+    }
+
     private async void OnSalesRepsTrackingClicked(object sender, EventArgs e)
     {
         await Shell.Current.GoToAsync(nameof(SalesRepsTrackingPage));

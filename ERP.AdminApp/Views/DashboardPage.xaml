@@ -29,7 +29,7 @@
                 </Border>
 
                 <!-- أزراير القسم الرئيسي -->
-                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="12">
 
                     <!-- المنتجات -->
                     <Border Grid.Row="0" Grid.Column="0"
@@ -99,21 +99,38 @@
                         </VerticalStackLayout>
                     </Border>
 
-                    <!-- المناديب -->
-                    <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                    <!-- الموردين -->
+                    <Border Grid.Row="2" Grid.Column="0"
                             BackgroundColor="White"
                             StrokeThickness="0"
                             StrokeShape="RoundRectangle 12"
                             Padding="16">
                         <Border.Shadow><Shadow Brush="#20000000" Offset="0,2" Radius="8"/></Border.Shadow>
-                        <Grid ColumnDefinitions="Auto,*,Auto">
-                            <Label Grid.Column="0" Text="🧑‍💼" FontSize="28" VerticalOptions="Center" Margin="0,0,12,0"/>
-                            <Label Grid.Column="1" Text="متابعة المناديب" FontSize="14" FontAttributes="Bold"
-                                   TextColor="#1A1A2E" VerticalOptions="Center"/>
-                            <Button Grid.Column="2" Text="فتح" Clicked="OnSalesRepsTrackingClicked"
+                        <VerticalStackLayout>
+                            <Label Text="🏭" FontSize="28" HorizontalOptions="Center"/>
+                            <Label Text="الموردين" FontSize="14" FontAttributes="Bold"
+                                   TextColor="#1A1A2E" HorizontalOptions="Center"/>
+                            <Button Text="فتح" Clicked="OnSuppliersClicked"
+                                    BackgroundColor="#009688" TextColor="White"
+                                    CornerRadius="8" HeightRequest="36" FontSize="13" Margin="0,8,0,0"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- المناديب -->
+                    <Border Grid.Row="2" Grid.Column="1"
+                            BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="16">
+                        <Border.Shadow><Shadow Brush="#20000000" Offset="0,2" Radius="8"/></Border.Shadow>
+                        <VerticalStackLayout>
+                            <Label Text="🧑‍💼" FontSize="28" HorizontalOptions="Center"/>
+                            <Label Text="المناديب" FontSize="14" FontAttributes="Bold"
+                                   TextColor="#1A1A2E" HorizontalOptions="Center"/>
+                            <Button Text="فتح" Clicked="OnSalesRepsTrackingClicked"
                                     BackgroundColor="#F44336" TextColor="White"
-                                    CornerRadius="8" HeightRequest="36" WidthRequest="70" FontSize="13"/>
-                        </Grid>
+                                    CornerRadius="8" HeightRequest="36" FontSize="13" Margin="0,8,0,0"/>
+                        </VerticalStackLayout>
                     </Border>
 
                 </Grid>

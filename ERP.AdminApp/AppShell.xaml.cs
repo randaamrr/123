@@ -13,6 +13,7 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(nameof(Views.InventoryPage),         typeof(Views.InventoryPage));
         Routing.RegisterRoute(nameof(Views.InvoicesPage),          typeof(Views.InvoicesPage));
         Routing.RegisterRoute(nameof(Views.CustomersPage),         typeof(Views.CustomersPage));
+        Routing.RegisterRoute(nameof(Views.SuppliersPage),         typeof(Views.SuppliersPage));
         Routing.RegisterRoute(nameof(Views.SalesRepsTrackingPage), typeof(Views.SalesRepsTrackingPage));
         Routing.RegisterRoute(nameof(Views.AddSalesRepPage),       typeof(Views.AddSalesRepPage));
     }
